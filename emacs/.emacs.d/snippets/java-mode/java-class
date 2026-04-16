@@ -1,0 +1,9 @@
+# name: java-class
+# key: jclass
+# --
+public class ${1:`(file-name-base (buffer-file-name))`} {
+    
+    public $1($2) {
+        $0
+    }
+}

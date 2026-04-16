@@ -1,0 +1,11 @@
+# name: java-getset
+# key: jgs
+# --
+public ${1:Type} get${2:Field}() {
+    return ${3:field};
+}
+
+public void set$2($1 ${3:field}) {
+    this.$3 = $3;
+}
+$0

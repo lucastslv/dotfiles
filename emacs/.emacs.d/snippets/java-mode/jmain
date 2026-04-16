@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: Java main class
+# key: jmain
+# --
+public class ${1:`(file-name-base (buffer-file-name))`} {
+    public static void main(String[] args) {
+        $0
+    }
+}
