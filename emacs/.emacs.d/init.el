@@ -164,6 +164,10 @@
         company-minimum-prefix-length 1
         company-selection-wrap-around t))
 
+(use-package envrc
+  :ensure t
+  :hook (after-init . envrc-global-mode))
+
 
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
@@ -172,7 +176,9 @@
  ;; If there is more than one, they won't work right.
  '(auth-source-save-behavior nil)
  '(inhibit-startup-screen t)
- '(package-selected-packages nil))
+ '(package-selected-packages
+   '(company envrc lsp-java lsp-ui magit naysayer-theme org-modern
+	     rust-mode yasnippet-snippets)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
