@@ -4,10 +4,7 @@
   outputs = { self, nixpkgs }: {
     nixosConfigurations.macbook = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      modules = [
-        ./configuration.nix
-        ./hardware-configuration.nix
-      ];
+      modules = [ ./hosts/macbook/configuration.nix ];
     };
   };
 }

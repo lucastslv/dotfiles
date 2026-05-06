@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: org-sql-property
+# key: sqlprop
+# --
+#+PROPERTY: header-args:sql :engine postgresql :dbhost /var/run/postgresql :dbuser postgres :database $1 :results output

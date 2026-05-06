@@ -77,6 +77,11 @@ gestures {
     }
 }
 
+cursor {
+    xcursor-size 24
+    xcursor-theme "Adwaita"
+}
+
 // You can configure outputs by their name, which you can find
 // by running `niri msg outputs` while inside a niri instance.
 // The built-in laptop monitor is usually called "eDP-1".
@@ -371,7 +376,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
-    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Mod+R hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
@@ -552,7 +557,7 @@ binds {
     // Expel the bottom window from the focused column to the right.
     Mod+Period { expel-window-from-column; }
 
-    Mod+R { switch-preset-column-width; }
+    Mod+D { switch-preset-column-width; }
     // Cycling through the presets in reverse order is also possible.
     // Mod+R { switch-preset-column-width-back; }
     Mod+Shift+R { switch-preset-window-height; }
@@ -631,8 +636,7 @@ binds {
 //spawn-at-startup "dbus-update-activation-environment --systemd WAYLAND_DIS//PLAY XDG_CURRENT_DESKTOP=gnome"
 
 // Wallpaper
-spawn-at-startup "swaybg" "-i" "/home/lucas/Pictures/wallpaper.png" "-m" "fill"
+spawn-at-startup "swaybg" "-i" "/home/lucas-x86/Pictures/wallpaper.jpg" "-m" "fill"
 
-// Export session env to systemd/dbus for portals
-spawn-sh-at-startup "systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP"
-spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP"
+// Export session env to systemd/dbus for portals, then restart emacs so it has WAYLAND_DISPLAY
+spawn-sh-at-startup "systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP && dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP && systemctl --user restart emacs"

@@ -39,10 +39,13 @@
    '((sql    . t)
      (sqlite . t)
      (python . t)
-     (shell  . t))))
-
-;; não pede confirmação toda vez que executar um bloco
-(setq org-confirm-babel-evaluate nil)
+     (shell  . t)))
+  (setq org-confirm-babel-evaluate nil)
+  (setq org-babel-default-header-args:sql
+        '((:engine   . "postgresql")
+          (:dbhost   . "/var/run/postgresql")
+          (:dbuser   . "postgres")
+          (:database . "labbd"))))
 
 ;; LaTeX (MiKTeX só no Windows)
 (require 'ox-latex)

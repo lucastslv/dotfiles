@@ -70,9 +70,8 @@
     git
     stow
     firefox
-    emacs
+    emacs-pgtk
     alacritty
-    wofi
     direnv
     nix-direnv
     adwaita-icon-theme
@@ -80,6 +79,9 @@
     nodejs
     claude-code
     networkmanagerapplet
+    brightnessctl
+    swaybg
+    fuzzel
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -125,8 +127,12 @@
 
   nix.settings.auto-optimise-store = true;
 
-  programs.hyprland.enable = true;
+  # programs.hyprland.enable = true;
+  programs.niri.enable = true;
   programs.waybar.enable = true;
+
+  xdg.portal.enable = true;
+  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
   programs.direnv.enable = true;
   programs.direnv.nix-direnv.enable = true;
@@ -135,7 +141,7 @@
     enable = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd Hyprland";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri";
         user = "greeter";
       };
     };
@@ -152,7 +158,7 @@
 
   services.emacs = {
     enable = true;
-    package = pkgs.emacs;  # ou emacs-pgtk, emacs-nox, o que você usa
+    package = pkgs.emacs-pgtk;
   };
 
   services.pipewire = {
@@ -163,13 +169,23 @@
     wireplumber.enable = true;
   };
 
-  environment.variables = {
+  environment.sessionVariables = {
     XCURSOR_THEME = "Adwaita";
     XCURSOR_SIZE = "24";
+    GDK_BACKEND = "wayland";
   };
 
   programs.bash.shellInit = ''
     export PATH="$HOME/.npm-global/bin:$PATH"
   '';
 
+  services.postgresql = {
+    enable = true;
+    package = pkgs.postgresql_16;
+    ensureDatabases = [ "labbd" ];
+    authentication = pkgs.lib.mkOverride 10 ''
+      local all all trust
+    '';
+  };
+  
 }
