@@ -41,5 +41,6 @@
     wget
     git
     stow
+    brightnessctl
   ];
 }

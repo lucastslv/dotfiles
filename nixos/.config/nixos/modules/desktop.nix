@@ -45,6 +45,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+   xwayland-satellite
     firefox
     alacritty
     adwaita-icon-theme

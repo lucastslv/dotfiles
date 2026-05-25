@@ -8,6 +8,9 @@
     claude-code
     direnv
     nix-direnv
+    quartus-prime-lite
+    bison
+    texliveFull
   ];
 
   programs.direnv.enable           = true;
