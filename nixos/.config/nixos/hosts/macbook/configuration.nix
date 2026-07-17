@@ -18,7 +18,7 @@
   boot.blacklistedKernelModules = [ "b43" "bcma" "ssb" ];
 
   nixpkgs.config.permittedInsecurePackages = [
-    "broadcom-sta-6.30.223.271-59-6.12.84"
+    "broadcom-sta-6.30.223.271-59-6.12.92"
   ];
 
   system.stateVersion = "25.11";

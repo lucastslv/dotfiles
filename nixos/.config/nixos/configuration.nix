@@ -112,11 +112,12 @@
   system.stateVersion = "25.11"; # Did you read the comment?
 
   boot.kernelModules = [ "wl" ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
-  boot.blacklistedKernelModules = [ "b43" "bcma" "ssb" ];
+  boot.extraModulePackages = [
+    config.boot.kernelPackages.broadcom_sta
+  ];
 
   nixpkgs.config.permittedInsecurePackages = [
-    "broadcom-sta-6.30.223.271-59-6.12.84"
+    "broadcom-sta-6.30.223.271-59-6.12.92"
   ];
 
   nix.gc = {
@@ -146,6 +147,10 @@
       };
     };
   };
+
+
+  programs.nix-ld.enable = true;
+
 
   programs.thunar.enable = true;
   programs.xfconf.enable = true;

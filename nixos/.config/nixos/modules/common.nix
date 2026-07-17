@@ -31,7 +31,7 @@
   users.users.lucas-x86 = {
     isNormalUser = true;
     description  = "Lucas Telles da Silva";
-    extraGroups  = [ "networkmanager" "wheel" "input" ];
+    extraGroups  = [ "networkmanager" "wheel" "input" "docker" ];
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -42,5 +42,8 @@
     git
     stow
     brightnessctl
+    libreoffice
+    hunspell
+    hunspellDicts.pt_BR
   ];
 }

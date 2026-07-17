@@ -45,7 +45,7 @@
   };
 
   environment.systemPackages = with pkgs; [
-   xwayland-satellite
+    xwayland-satellite
     firefox
     alacritty
     adwaita-icon-theme
@@ -53,5 +53,6 @@
     brightnessctl
     swaybg
     fuzzel
+    kanshi
   ];
 }

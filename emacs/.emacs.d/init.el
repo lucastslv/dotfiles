@@ -116,8 +116,15 @@
         lsp-ui-doc-position 'at-point))
 
 (use-package lsp-java
-  :ensure t
-  :after lsp-mode)
+ :ensure t
+ :after lsp-mode)
+
+
+;; (use-package lsp-java
+;;     :ensure t
+;;     :after lsp-mode
+;;     :config
+;;     (setq lsp-java-jdt-ls-prefer-native-command t))
 
 ;; (use-package csharp-mode
 ;;   :ensure t
@@ -180,8 +187,8 @@
  '(auth-source-save-behavior nil)
  '(inhibit-startup-screen t)
  '(package-selected-packages
-   '(company envrc lsp-java lsp-ui magit naysayer-theme org-modern
-	     rust-mode yasnippet-snippets)))
+   '(company envrc exec-path-from-shell lsp-java lsp-ui magit
+	     naysayer-theme org-modern rust-mode yasnippet-snippets)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
