@@ -1,0 +1,13 @@
+elpa/
+eln-cache/
+tree-sitter/
+backups/
+auto-save-list/
+custom.el
+transient/
+eshell/
+*.elc
+.emacs-places
+places
+recentf
+history
